@@ -1,0 +1,222 @@
+# 02 — Criação das VMs
+
+Em vez de instalar o Ubuntu 8 vezes, o grupo prepara **uma VM base** (`ubuntu-base`), reduz o tamanho dela, exporta um `.ova` e cria as 8 VMs por importação e clonagem vinculada.
+
+Referências: [Roteiro 01](https://github.com/alaelson/fnrc_bsi_2026.2/blob/main/material-consulta/01-instalacao-ubuntu-server.md) (instalação) e [Roteiro 07](https://github.com/alaelson/fnrc_bsi_2026.2/blob/main/material-consulta/07-reduzir-e-clonar-vms.md) (VM base, limpeza, OVA e clones).
+
+## 1. Especificação
+
+| Item | Valor |
+|:--|:--|
+| Sistema | Ubuntu Server 22.04.5 LTS (`ubuntu-22.04.5-live-server-amd64.iso`) |
+| CPU | 1 |
+| RAM | 1536 MB para instalar; 512 MB depois da instalação e da primeira atualização |
+| Disco | 32 GB, VDI, alocação dinâmica, particionamento LVM (`/` 29 GB, `/boot` 1 GB, swap 2 GB) |
+| Rede na preparação | NAT |
+| Usuário administrador | `administrador` |
+| Pacote extra | OpenSSH Server |
+| Nome da VM base | `ubuntu-base` |
+| Nome das 8 VMs no VirtualBox | o hostname curto (ex.: `g7-pc1-vm1`) |
+
+Pastas no PC: ISO e `.ova` em `C:\2026.2\BSI\VM\original`; VMs em `C:\2026.2\BSI\VM\<NomeDoAluno>`.
+
+## 2. Distribuição entre os PCs
+
+| PC | VM1 | VM2 | Responsável | Origem da VM1 | Origem da VM2 |
+|:--:|:--|:--|:--|:--|:--|
+| PC1 | g7-pc1-vm1 | g7-pc1-vm2 | Leonardo Silva | clone vinculado da `ubuntu-base` | clone vinculado da `ubuntu-base` |
+| PC2 | g7-pc2-vm1 | g7-pc2-vm2 | Samuel Lima de Souza | importada do `.ova` | clone vinculado da VM1 |
+| PC3 | g7-pc3-vm1 | g7-pc3-vm2 | David Emiliano de Oliveira | importada do `.ova` | clone vinculado da VM1 |
+| PC4 | g7-pc4-vm1 | g7-pc4-vm2 | Maxwell Barbosa de Carvalho Santo | importada do `.ova` | clone vinculado da VM1 |
+
+> Esta tabela assume que a `ubuntu-base` é preparada no **PC1**. Se for outro PC, troque as linhas correspondentes.
+
+## 3. Fase A — preparar a VM base (um PC)
+
+### 3.1 Instalação
+
+Siga o Roteiro 01 com o nome `ubuntu-base`, 1536 MB de RAM, 1 CPU, disco de 32 GB (VDI dinâmico), LVM e **Install OpenSSH Server**. Mantenha a rede em **NAT**.
+
+### 3.2 O que a base já leva (igual nas 8 VMs)
+
+```bash
+sudo apt update
+sudo apt upgrade -y
+sudo apt install -y net-tools traceroute
+```
+
+- `validacao/validacao-pf.sh` do **Grupo 7** (não o original, que é do Grupo 0), copiado para a pasta do `administrador`.
+- `scripts/configurar-vm.sh`, na mesma pasta.
+- Os 4 usuários dos integrantes, com a **mesma senha nas 8 VMs**:
+
+```bash
+for u in leonardo.silva samuel.souza david.oliveira maxwell.carvalho; do
+  sudo useradd -m -s /bin/bash "$u"
+  sudo passwd "$u"
+done
+getent passwd leonardo.silva samuel.souza david.oliveira maxwell.carvalho
+```
+
+Depois, reduza a RAM da VM para 512 MB (Roteiro 01, seção 5.1) e tire o snapshot `antes-da-limpeza`.
+
+### 3.3 Limpeza (comandos um de cada vez, lendo a saída)
+
+Anote o kernel em uso. **Ele nunca pode ser removido.**
+
+```bash
+uname -r
+df -h /
+```
+
+```bash
+sudo apt clean
+sudo journalctl --vacuum-size=20M
+sudo apt autoremove --purge
+```
+
+Opcional (maior ganho): firmware e snaps. Leia a lista do `apt` antes de confirmar. Ela não pode conter `linux-image-`/`linux-modules-` do kernel em uso.
+
+```bash
+sudo apt-mark manual linux-image-$(uname -r) linux-modules-$(uname -r)
+sudo apt purge linux-generic linux-image-generic linux-headers-generic 'linux-firmware*'
+sudo apt autoremove --purge
+sudo reboot
+```
+
+```bash
+uname -r        # deve ser o mesmo de antes
+ip -c -4 a      # a rede deve continuar funcionando
+sudo apt purge snapd fwupd
+sudo apt autoremove --purge
+df -h /
+```
+
+Se a VM não subir ou ficar sem rede, restaure o snapshot `antes-da-limpeza` e pule a parte opcional.
+
+### 3.4 Zerar o espaço livre e desligar
+
+1. Com a VM desligada, apague o snapshot `antes-da-limpeza` (*Máquina → Ferramentas → Snapshots → Excluir*) e ligue de novo.
+2. Confira **32 GB livres** no `C:` do Windows (o `.vdi` cresce durante o `dd`).
+
+```bash
+sudo rm -f /root/.bash_history /home/*/.bash_history
+sudo apt clean
+sudo dd if=/dev/zero of=/zero bs=1M status=progress
+sudo rm /zero
+df -h /boot
+```
+
+O `dd` termina com `No space left on device`, o que é esperado. Se o `/boot` aparecer em partição própria:
+
+```bash
+sudo dd if=/dev/zero of=/boot/zero bs=1M status=progress
+sudo rm /boot/zero
+```
+
+No mesmo terminal, nesta ordem:
+
+```bash
+history -c
+unset HISTFILE
+sudo poweroff
+```
+
+### 3.5 Compactar o disco (PowerShell, no Windows)
+
+Faça backup da VM antes. Confira que não restou nenhum snapshot.
+
+```powershell
+cd 'C:\Program Files\Oracle\VirtualBox'
+.\VBoxManage.exe modifymedium disk "C:\2026.2\BSI\VM\<NomeDoAluno>\ubuntu-base\ubuntu-base.vdi" --compact
+```
+
+Depois, tire o snapshot `base-limpa`.
+
+### 3.6 Exportar o OVA
+
+1. *Arquivo → Exportar Appliance*, selecione `ubuntu-base`.
+2. Formato **OVF 2.0**, arquivo `C:\2026.2\BSI\VM\original\ubuntu-base.ova`.
+3. **Política de endereço MAC:** *Remover todos os endereços MAC das placas de rede*.
+4. Gere o hash:
+
+```powershell
+Get-FileHash 'C:\2026.2\BSI\VM\original\ubuntu-base.ova' -Algorithm SHA256
+```
+
+| Item | Valor |
+|:--|:--|
+| Tamanho do `.ova` | 0,84 GB |
+| SHA-256 | `64999425155D2F8CFE360DF9FC1E4C6AB9555322B72F725B9B11CBE9E93C9E97` |
+| Formato / MAC | OVF 2.0, sem endereços MAC |
+
+## 4. Fase B — criar as 8 VMs
+
+### 4.1 No PC da base
+
+Crie **as duas** VMs do PC como clones vinculados da `ubuntu-base` (botão direito → **Clonar**):
+- nomes `g7-pc1-vm1` e `g7-pc1-vm2`;
+- **Política de MAC:** *Gerar novos endereços MAC para todas as placas*;
+- **Tipo de clone:** *Clone vinculado*.
+
+A `ubuntu-base` fica desligada e **não pode ser apagada nem movida** enquanto houver clones.
+
+### 4.2 Nos outros 3 PCs
+
+1. Copie o `ubuntu-base.ova` para `C:\2026.2\BSI\VM\original` e confira o SHA-256 (deve ser igual ao da tabela acima).
+2. *Arquivo → Importar Appliance*, **Pasta base da máquina** `C:\2026.2\BSI\VM\<NomeDoAluno>`, **MAC novo** para todas as placas, e nome `g7-pcY-vm1`.
+3. Clone vinculado da VM importada, com nome `g7-pcY-vm2` e MAC novo.
+
+## 5. Fase C — identidade e rede de cada VM
+
+Em cada uma das 8 VMs, ainda em NAT, ligue e anote que ela inicia. Depois:
+
+1. Desligue e troque o Adaptador 1 para **Placa em Ponte** (ver [04-rede-netplan.md](04-rede-netplan.md)).
+2. Ligue e rode o script, que gera `machine-id` e chaves SSH novos, cria os usuários que faltarem, define hostname e `/etc/hosts` e grava o Netplan (sobrescrevendo o arquivo inteiro, o que elimina as linhas `match: macaddress` herdadas):
+
+```bash
+sudo bash configurar-vm.sh <PC> <VM>      # ex.: sudo bash configurar-vm.sh 1 1
+```
+
+3. Reinicie e rode a validação (ver [06-testes.md](06-testes.md)).
+
+> **Configuração fora do laboratório:** o PC1 foi preparado em casa, sem acesso ao switch. Lá o script foi executado com `--sem-aplicar` (grava o Netplan sem aplicar, para não perder o SSH em NAT). No laboratório basta trocar o Adaptador 1 para **Placa em Ponte** e ligar a VM: o IP estático passa a valer no boot. Em seguida, rode a validação.
+
+> **RAM:** a base foi reduzida para **512 MB** antes do snapshot `base-limpa`, então as clones e as VMs importadas já nascem com 512 MB.
+
+## 6. Checklist
+
+- [ ] `ubuntu-base` instalada, atualizada e com pacotes, scripts e usuários
+- [ ] Snapshot `antes-da-limpeza` criado e depois apagado
+- [ ] Limpeza feita, kernel em uso conferido e rede testada
+- [ ] `dd` de zeros na raiz (e no `/boot`, se separado) e histórico apagado
+- [ ] `VBoxManage ... --compact` e snapshot `base-limpa`
+- [ ] `ubuntu-base.ova` exportado (MAC removido) e SHA-256 registrado
+- [ ] PC1: `g7-pc1-vm1` e `g7-pc1-vm2` (clones da base)
+- [ ] PC2, PC3, PC4: VM1 importada (MAC novo) e VM2 clone vinculado
+- [ ] 8 VMs com `configurar-vm.sh` executado e Bridge ativa
+
+## 7. Evidências
+
+Para cada etapa: comando executado, saída e captura de tela.
+
+### Tamanho antes e depois da limpeza
+
+```text
+(saída de df -h / antes e depois)
+```
+
+![Espaço em disco antes e depois](imagens/ubuntu-base_df.png)
+
+### Exportação e hash do OVA
+
+```text
+(saída de Get-FileHash)
+```
+
+![Exportação do OVA](imagens/ubuntu-base_export_ova.png)
+
+### VMs no VirtualBox (um PC)
+
+![VMs do PC1 no VirtualBox](imagens/pc1_virtualbox_vms.png)
+
+(repetir a captura para PC2, PC3 e PC4; a captura de cada VM individual fica em `imagens/g7-pcY-vmZ_virtualbox.png`)
