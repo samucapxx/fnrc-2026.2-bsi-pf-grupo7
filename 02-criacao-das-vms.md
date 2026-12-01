@@ -135,19 +135,22 @@ Depois, tire o snapshot `base-limpa`.
 ### 3.6 Exportar o OVA
 
 1. *Arquivo → Exportar Appliance*, selecione `ubuntu-base`.
-2. Formato **OVF 2.0**, arquivo `C:\2026.2\BSI\VM\original\ubuntu-base.ova`.
+2. Formato **OVF 2.0**, arquivo `C:\2026.2\BSI\VM\original\ubuntu-base-v2.ova`.
 3. **Política de endereço MAC:** *Remover todos os endereços MAC das placas de rede*.
 4. Gere o hash:
 
 ```powershell
-Get-FileHash 'C:\2026.2\BSI\VM\original\ubuntu-base.ova' -Algorithm SHA256
+Get-FileHash 'C:\2026.2\BSI\VM\original\ubuntu-base-v2.ova' -Algorithm SHA256
 ```
 
 | Item | Valor |
 |:--|:--|
+| Arquivo | `ubuntu-base-v2.ova` |
 | Tamanho do `.ova` | 0,84 GB |
-| SHA-256 | `64999425155D2F8CFE360DF9FC1E4C6AB9555322B72F725B9B11CBE9E93C9E97` |
-| Formato / MAC | OVF 2.0, sem endereços MAC |
+| SHA-256 | `2F74182A7C462FF074DB60AEF2914FB057BAD55F71ABDD46E648E9C7E1BBD561` |
+| Formato / RAM / MAC | OVF 2.0, 1 CPU, 512 MB, sem endereços MAC |
+
+> **Use o `v2`.** O primeiro `.ova` (`ubuntu-base.ova`) tinha um script de configuração que não desativava a configuração de rede do cloud-init. Com ele, o IP estático gravado no Netplan era sobrescrito por DHCP no primeiro reinício. O `v2` já traz o script corrigido e o arquivo `/etc/cloud/cloud.cfg.d/99-disable-network-config.cfg`. Se alguém já importou o `ubuntu-base.ova`, basta copiar para a VM o `configurar-vm.sh` atualizado deste repositório e executá-lo de novo com `--sem-identidade`.
 
 ## 4. Fase B — criar as 8 VMs
 
@@ -162,7 +165,7 @@ A `ubuntu-base` fica desligada e **não pode ser apagada nem movida** enquanto h
 
 ### 4.2 Nos outros 3 PCs
 
-1. Copie o `ubuntu-base.ova` para `C:\2026.2\BSI\VM\original` e confira o SHA-256 (deve ser igual ao da tabela acima).
+1. Copie o `ubuntu-base-v2.ova` para `C:\2026.2\BSI\VM\original` e confira o SHA-256 (deve ser igual ao da tabela acima).
 2. *Arquivo → Importar Appliance*, **Pasta base da máquina** `C:\2026.2\BSI\VM\<NomeDoAluno>`, **MAC novo** para todas as placas, e nome `g7-pcY-vm1`.
 3. Clone vinculado da VM importada, com nome `g7-pcY-vm2` e MAC novo.
 
@@ -190,7 +193,7 @@ sudo bash configurar-vm.sh <PC> <VM>      # ex.: sudo bash configurar-vm.sh 1 1
 - [ ] Limpeza feita, kernel em uso conferido e rede testada
 - [ ] `dd` de zeros na raiz (e no `/boot`, se separado) e histórico apagado
 - [ ] `VBoxManage ... --compact` e snapshot `base-limpa`
-- [ ] `ubuntu-base.ova` exportado (MAC removido) e SHA-256 registrado
+- [ ] `ubuntu-base-v2.ova` exportado (MAC removido) e SHA-256 registrado
 - [ ] PC1: `g7-pc1-vm1` e `g7-pc1-vm2` (clones da base)
 - [ ] PC2, PC3, PC4: VM1 importada (MAC novo) e VM2 clone vinculado
 - [ ] 8 VMs com `configurar-vm.sh` executado e Bridge ativa

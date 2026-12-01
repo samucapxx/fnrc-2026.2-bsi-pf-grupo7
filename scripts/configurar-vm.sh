@@ -79,6 +79,12 @@ fi
 } >> /etc/hosts
 
 echo "== 4. Netplan"
+# O cloud-init regenera o 50-cloud-init.yaml (DHCP) a cada boot e sobrescreve o IP estático.
+# Desativar a configuração de rede dele é o que faz o Netplan persistir após reiniciar.
+if [[ -d /etc/cloud/cloud.cfg.d ]]; then
+  echo "network: {config: disabled}" > /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg
+  echo "  cloud-init: configuração de rede desativada (o Netplan não será sobrescrito no boot)"
+fi
 ARQ=$(ls /etc/netplan/*.yaml | head -n1)
 cp "$ARQ" "${ARQ}.bak"
 cat > "$ARQ" <<YAML

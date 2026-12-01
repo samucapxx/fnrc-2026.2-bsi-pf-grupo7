@@ -46,6 +46,25 @@ ip -4 addr show enp0s3      # deve mostrar o IP /28 da VM
 ip route                    # deve mostrar 192.168.26.112/28 dev enp0s3
 ```
 
+## Persistência após reiniciar (cloud-init)
+
+No Ubuntu Server 22.04 o arquivo do Netplan se chama `50-cloud-init.yaml` e é **gerado pelo cloud-init**. Sem um ajuste, o cloud-init o regenera (com `dhcp4: true`) no próximo boot, e o IP estático some depois de reiniciar a VM. Foi o que aconteceu nos testes antes da correção.
+
+Para o Netplan persistir, desative a configuração de rede do cloud-init (o `configurar-vm.sh` já faz isso):
+
+```bash
+echo "network: {config: disabled}" | sudo tee /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg
+```
+
+Confira reiniciando a VM; o IP estático deve continuar:
+
+```bash
+sudo reboot
+# depois do boot:
+ip -4 addr show enp0s3
+grep -E "dhcp4|addresses" -A1 /etc/netplan/50-cloud-init.yaml
+```
+
 ## Evidências
 
 ### g7-pc1-vm1
