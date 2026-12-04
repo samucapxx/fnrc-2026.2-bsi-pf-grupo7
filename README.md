@@ -69,10 +69,10 @@ fnrc-2026.2-bsi-grupo7/
 |:--:|:--|:--|:--|
 | 01 | Planejamento, endereçamento, nomes, usuários e topologia | [01-planejamento.md](01-planejamento.md) | Completo |
 | 02 | Criação das VMs (VM base, limpeza, OVA e clones) | [02-criacao-das-vms.md](02-criacao-das-vms.md) | Em andamento |
-| 03 | Criação dos usuários dos integrantes | [03-usuarios.md](03-usuarios.md) | Em andamento |
-| 04 | Placa em Ponte e IP estático (Netplan) | [04-rede-netplan.md](04-rede-netplan.md) | Em andamento |
-| 05 | Hostname e `/etc/hosts` | [05-hostname-e-hosts.md](05-hostname-e-hosts.md) | Pendente |
-| 06 | Testes de `ping`, `ssh` e resolução de nomes | [06-testes.md](06-testes.md) | Pendente |
+| 03 | Criação dos usuários dos integrantes | [03-usuarios.md](03-usuarios.md) | Validado em teste local |
+| 04 | Placa em Ponte e IP estático (Netplan) | [04-rede-netplan.md](04-rede-netplan.md) | Validado em teste local (falta Bridge no laboratório) |
+| 05 | Hostname e `/etc/hosts` | [05-hostname-e-hosts.md](05-hostname-e-hosts.md) | Validado em teste local |
+| 06 | Testes de `ping`, `ssh` e resolução de nomes | [06-testes.md](06-testes.md) | Validado em teste local (falta repetir no laboratório) |
 
 ## ⚙️ Arquivos de configuração e apoio
 

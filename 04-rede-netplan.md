@@ -67,12 +67,150 @@ grep -E "dhcp4|addresses" -A1 /etc/netplan/50-cloud-init.yaml
 
 ## Evidências
 
+Saída real das 8 VMs: Netplan gravado (`/etc/netplan/50-cloud-init.yaml`), IP em `enp0s3` e rota da sub-rede. Todas as VMs mantiveram o IP estático depois de reiniciar (cloud-init desativado).
+
+> **Observação:** os testes foram feitos em casa, com as 8 VMs na rede interna `g7-teste` do VirtualBox, que faz o papel do switch do laboratório. O arquivo do Netplan e os IPs são idênticos ao que vale com **Placa em Ponte** no laboratório; falta apenas repetir os testes lá.
+
 ### g7-pc1-vm1
 
 ```text
-(saída de ip -4 addr show enp0s3 e ip route)
+$ ip -4 -br addr show enp0s3; ip route
+enp0s3           UP             192.168.26.113/28 
+192.168.26.112/28 dev enp0s3 proto kernel scope link src 192.168.26.113
+
+$ cat /etc/netplan/50-cloud-init.yaml
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    enp0s3:
+      dhcp4: false
+      addresses:
+        - 192.168.26.113/28
 ```
 
-![IP de g7-pc1-vm1](imagens/g7-pc1-vm1_ip_addr.png)
+### g7-pc1-vm2
 
-(repetir para as demais 7 VMs)
+```text
+$ ip -4 -br addr show enp0s3; ip route
+enp0s3           UP             192.168.26.114/28 
+192.168.26.112/28 dev enp0s3 proto kernel scope link src 192.168.26.114
+
+$ cat /etc/netplan/50-cloud-init.yaml
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    enp0s3:
+      dhcp4: false
+      addresses:
+        - 192.168.26.114/28
+```
+
+### g7-pc2-vm1
+
+```text
+$ ip -4 -br addr show enp0s3; ip route
+enp0s3           UP             192.168.26.115/28 
+192.168.26.112/28 dev enp0s3 proto kernel scope link src 192.168.26.115
+
+$ cat /etc/netplan/50-cloud-init.yaml
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    enp0s3:
+      dhcp4: false
+      addresses:
+        - 192.168.26.115/28
+```
+
+### g7-pc2-vm2
+
+```text
+$ ip -4 -br addr show enp0s3; ip route
+enp0s3           UP             192.168.26.116/28 
+192.168.26.112/28 dev enp0s3 proto kernel scope link src 192.168.26.116
+
+$ cat /etc/netplan/50-cloud-init.yaml
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    enp0s3:
+      dhcp4: false
+      addresses:
+        - 192.168.26.116/28
+```
+
+### g7-pc3-vm1
+
+```text
+$ ip -4 -br addr show enp0s3; ip route
+enp0s3           UP             192.168.26.117/28 
+192.168.26.112/28 dev enp0s3 proto kernel scope link src 192.168.26.117
+
+$ cat /etc/netplan/50-cloud-init.yaml
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    enp0s3:
+      dhcp4: false
+      addresses:
+        - 192.168.26.117/28
+```
+
+### g7-pc3-vm2
+
+```text
+$ ip -4 -br addr show enp0s3; ip route
+enp0s3           UP             192.168.26.118/28 
+192.168.26.112/28 dev enp0s3 proto kernel scope link src 192.168.26.118
+
+$ cat /etc/netplan/50-cloud-init.yaml
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    enp0s3:
+      dhcp4: false
+      addresses:
+        - 192.168.26.118/28
+```
+
+### g7-pc4-vm1
+
+```text
+$ ip -4 -br addr show enp0s3; ip route
+enp0s3           UP             192.168.26.119/28 
+192.168.26.112/28 dev enp0s3 proto kernel scope link src 192.168.26.119
+
+$ cat /etc/netplan/50-cloud-init.yaml
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    enp0s3:
+      dhcp4: false
+      addresses:
+        - 192.168.26.119/28
+```
+
+### g7-pc4-vm2
+
+```text
+$ ip -4 -br addr show enp0s3; ip route
+enp0s3           UP             192.168.26.120/28 
+192.168.26.112/28 dev enp0s3 proto kernel scope link src 192.168.26.120
+
+$ cat /etc/netplan/50-cloud-init.yaml
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    enp0s3:
+      dhcp4: false
+      addresses:
+        - 192.168.26.120/28
+```

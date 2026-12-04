@@ -41,12 +41,110 @@ getent hosts g7-pc4-vm2
 
 ## Evidências
 
+Saída real das 8 VMs. O hostname é o FQDN, a linha `127.0.1.1` aponta para a própria VM e `getent hosts` resolve os nomes a partir do `/etc/hosts`.
+
 ### g7-pc1-vm1
 
 ```text
-(saída de hostname, cat /etc/hostname, cat /etc/hosts)
+$ hostname; cat /etc/hostname; grep ^127.0.1.1 /etc/hosts
+g7-pc1-vm1.grupo7.bsi-26-2.maceio.lab
+g7-pc1-vm1.grupo7.bsi-26-2.maceio.lab
+127.0.1.1    g7-pc1-vm1.grupo7.bsi-26-2.maceio.lab    g7-pc1-vm1
+
+$ getent hosts g7-pc4-vm2 g7-pc1-vm1
+192.168.26.120  g7-pc4-vm2.grupo7.bsi-26-2.maceio.lab g7-pc4-vm2
+127.0.1.1       g7-pc1-vm1.grupo7.bsi-26-2.maceio.lab g7-pc1-vm1 g7-pc1-vm1
+192.168.26.113  g7-pc1-vm1.grupo7.bsi-26-2.maceio.lab g7-pc1-vm1 g7-pc1-vm1
 ```
 
-![Hostname e hosts de g7-pc1-vm1](imagens/g7-pc1-vm1_hosts.png)
+### g7-pc1-vm2
 
-(repetir para as demais 7 VMs)
+```text
+$ hostname; cat /etc/hostname; grep ^127.0.1.1 /etc/hosts
+g7-pc1-vm2.grupo7.bsi-26-2.maceio.lab
+g7-pc1-vm2.grupo7.bsi-26-2.maceio.lab
+127.0.1.1    g7-pc1-vm2.grupo7.bsi-26-2.maceio.lab    g7-pc1-vm2
+
+$ getent hosts g7-pc4-vm2 g7-pc1-vm1
+192.168.26.120  g7-pc4-vm2.grupo7.bsi-26-2.maceio.lab g7-pc4-vm2
+192.168.26.113  g7-pc1-vm1.grupo7.bsi-26-2.maceio.lab g7-pc1-vm1
+```
+
+### g7-pc2-vm1
+
+```text
+$ hostname; cat /etc/hostname; grep ^127.0.1.1 /etc/hosts
+g7-pc2-vm1.grupo7.bsi-26-2.maceio.lab
+g7-pc2-vm1.grupo7.bsi-26-2.maceio.lab
+127.0.1.1    g7-pc2-vm1.grupo7.bsi-26-2.maceio.lab    g7-pc2-vm1
+
+$ getent hosts g7-pc4-vm2 g7-pc1-vm1
+192.168.26.120  g7-pc4-vm2.grupo7.bsi-26-2.maceio.lab g7-pc4-vm2
+192.168.26.113  g7-pc1-vm1.grupo7.bsi-26-2.maceio.lab g7-pc1-vm1
+```
+
+### g7-pc2-vm2
+
+```text
+$ hostname; cat /etc/hostname; grep ^127.0.1.1 /etc/hosts
+g7-pc2-vm2.grupo7.bsi-26-2.maceio.lab
+g7-pc2-vm2.grupo7.bsi-26-2.maceio.lab
+127.0.1.1    g7-pc2-vm2.grupo7.bsi-26-2.maceio.lab    g7-pc2-vm2
+
+$ getent hosts g7-pc4-vm2 g7-pc1-vm1
+192.168.26.120  g7-pc4-vm2.grupo7.bsi-26-2.maceio.lab g7-pc4-vm2
+192.168.26.113  g7-pc1-vm1.grupo7.bsi-26-2.maceio.lab g7-pc1-vm1
+```
+
+### g7-pc3-vm1
+
+```text
+$ hostname; cat /etc/hostname; grep ^127.0.1.1 /etc/hosts
+g7-pc3-vm1.grupo7.bsi-26-2.maceio.lab
+g7-pc3-vm1.grupo7.bsi-26-2.maceio.lab
+127.0.1.1    g7-pc3-vm1.grupo7.bsi-26-2.maceio.lab    g7-pc3-vm1
+
+$ getent hosts g7-pc4-vm2 g7-pc1-vm1
+192.168.26.120  g7-pc4-vm2.grupo7.bsi-26-2.maceio.lab g7-pc4-vm2
+192.168.26.113  g7-pc1-vm1.grupo7.bsi-26-2.maceio.lab g7-pc1-vm1
+```
+
+### g7-pc3-vm2
+
+```text
+$ hostname; cat /etc/hostname; grep ^127.0.1.1 /etc/hosts
+g7-pc3-vm2.grupo7.bsi-26-2.maceio.lab
+g7-pc3-vm2.grupo7.bsi-26-2.maceio.lab
+127.0.1.1    g7-pc3-vm2.grupo7.bsi-26-2.maceio.lab    g7-pc3-vm2
+
+$ getent hosts g7-pc4-vm2 g7-pc1-vm1
+192.168.26.120  g7-pc4-vm2.grupo7.bsi-26-2.maceio.lab g7-pc4-vm2
+192.168.26.113  g7-pc1-vm1.grupo7.bsi-26-2.maceio.lab g7-pc1-vm1
+```
+
+### g7-pc4-vm1
+
+```text
+$ hostname; cat /etc/hostname; grep ^127.0.1.1 /etc/hosts
+g7-pc4-vm1.grupo7.bsi-26-2.maceio.lab
+g7-pc4-vm1.grupo7.bsi-26-2.maceio.lab
+127.0.1.1    g7-pc4-vm1.grupo7.bsi-26-2.maceio.lab    g7-pc4-vm1
+
+$ getent hosts g7-pc4-vm2 g7-pc1-vm1
+192.168.26.120  g7-pc4-vm2.grupo7.bsi-26-2.maceio.lab g7-pc4-vm2
+192.168.26.113  g7-pc1-vm1.grupo7.bsi-26-2.maceio.lab g7-pc1-vm1
+```
+
+### g7-pc4-vm2
+
+```text
+$ hostname; cat /etc/hostname; grep ^127.0.1.1 /etc/hosts
+g7-pc4-vm2.grupo7.bsi-26-2.maceio.lab
+g7-pc4-vm2.grupo7.bsi-26-2.maceio.lab
+127.0.1.1    g7-pc4-vm2.grupo7.bsi-26-2.maceio.lab    g7-pc4-vm2
+
+$ getent hosts g7-pc4-vm2 g7-pc1-vm1
+127.0.1.1       g7-pc4-vm2.grupo7.bsi-26-2.maceio.lab g7-pc4-vm2 g7-pc4-vm2
+192.168.26.120  g7-pc4-vm2.grupo7.bsi-26-2.maceio.lab g7-pc4-vm2 g7-pc4-vm2
+192.168.26.113  g7-pc1-vm1.grupo7.bsi-26-2.maceio.lab g7-pc1-vm1
+```

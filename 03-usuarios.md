@@ -27,12 +27,124 @@ O script [scripts/configurar-vm.sh](scripts/configurar-vm.sh) faz esta etapa jun
 
 ## Evidências
 
+Saída real das 8 VMs (`getent passwd` e `ls -l /home`). Os UIDs/GIDs são os mesmos em todas as VMs, porque os usuários foram criados na VM base, na mesma ordem. Resultado do `validacao-pf.sh`: usuário, diretório e shell corretos nas 8 (itens da seção 4 do script).
+
 ### g7-pc1-vm1
 
 ```text
-(saída de getent passwd ... e ls -l /home)
+leonardo.silva:x:1001:1001::/home/leonardo.silva:/bin/bash
+samuel.souza:x:1002:1002::/home/samuel.souza:/bin/bash
+david.oliveira:x:1003:1003::/home/david.oliveira:/bin/bash
+maxwell.carvalho:x:1004:1004::/home/maxwell.carvalho:/bin/bash
+total 20
+drwxr-x--- 4 administrador    administrador    4096 Dec  2 09:19 administrador
+drwxr-x--- 2 david.oliveira   david.oliveira   4096 Nov 22 20:03 david.oliveira
+drwxr-x--- 2 leonardo.silva   leonardo.silva   4096 Nov 22 20:02 leonardo.silva
+drwxr-x--- 2 maxwell.carvalho maxwell.carvalho 4096 Nov 22 20:04 maxwell.carvalho
+drwxr-x--- 2 samuel.souza     samuel.souza     4096 Nov 22 20:03 samuel.souza
 ```
 
-![Usuários em g7-pc1-vm1](imagens/g7-pc1-vm1_usuarios.png)
+### g7-pc1-vm2
 
-(repetir para as demais 7 VMs)
+```text
+leonardo.silva:x:1001:1001::/home/leonardo.silva:/bin/bash
+samuel.souza:x:1002:1002::/home/samuel.souza:/bin/bash
+david.oliveira:x:1003:1003::/home/david.oliveira:/bin/bash
+maxwell.carvalho:x:1004:1004::/home/maxwell.carvalho:/bin/bash
+total 20
+drwxr-x--- 4 administrador    administrador    4096 Dec  2 10:35 administrador
+drwxr-x--- 2 david.oliveira   david.oliveira   4096 Nov 22 20:03 david.oliveira
+drwxr-x--- 2 leonardo.silva   leonardo.silva   4096 Nov 22 20:02 leonardo.silva
+drwxr-x--- 2 maxwell.carvalho maxwell.carvalho 4096 Nov 22 20:04 maxwell.carvalho
+drwxr-x--- 2 samuel.souza     samuel.souza     4096 Nov 22 20:03 samuel.souza
+```
+
+### g7-pc2-vm1
+
+```text
+leonardo.silva:x:1001:1001::/home/leonardo.silva:/bin/bash
+samuel.souza:x:1002:1002::/home/samuel.souza:/bin/bash
+david.oliveira:x:1003:1003::/home/david.oliveira:/bin/bash
+maxwell.carvalho:x:1004:1004::/home/maxwell.carvalho:/bin/bash
+total 20
+drwxr-x--- 4 administrador    administrador    4096 Dec  2 10:35 administrador
+drwxr-x--- 2 david.oliveira   david.oliveira   4096 Nov 22 20:03 david.oliveira
+drwxr-x--- 2 leonardo.silva   leonardo.silva   4096 Nov 22 20:02 leonardo.silva
+drwxr-x--- 2 maxwell.carvalho maxwell.carvalho 4096 Nov 22 20:04 maxwell.carvalho
+drwxr-x--- 2 samuel.souza     samuel.souza     4096 Nov 22 20:03 samuel.souza
+```
+
+### g7-pc2-vm2
+
+```text
+leonardo.silva:x:1001:1001::/home/leonardo.silva:/bin/bash
+samuel.souza:x:1002:1002::/home/samuel.souza:/bin/bash
+david.oliveira:x:1003:1003::/home/david.oliveira:/bin/bash
+maxwell.carvalho:x:1004:1004::/home/maxwell.carvalho:/bin/bash
+total 20
+drwxr-x--- 4 administrador    administrador    4096 Dec  2 10:35 administrador
+drwxr-x--- 2 david.oliveira   david.oliveira   4096 Nov 22 20:03 david.oliveira
+drwxr-x--- 2 leonardo.silva   leonardo.silva   4096 Nov 22 20:02 leonardo.silva
+drwxr-x--- 2 maxwell.carvalho maxwell.carvalho 4096 Nov 22 20:04 maxwell.carvalho
+drwxr-x--- 2 samuel.souza     samuel.souza     4096 Nov 22 20:03 samuel.souza
+```
+
+### g7-pc3-vm1
+
+```text
+leonardo.silva:x:1001:1001::/home/leonardo.silva:/bin/bash
+samuel.souza:x:1002:1002::/home/samuel.souza:/bin/bash
+david.oliveira:x:1003:1003::/home/david.oliveira:/bin/bash
+maxwell.carvalho:x:1004:1004::/home/maxwell.carvalho:/bin/bash
+total 20
+drwxr-x--- 4 administrador    administrador    4096 Dec  2 09:19 administrador
+drwxr-x--- 2 david.oliveira   david.oliveira   4096 Nov 22 20:03 david.oliveira
+drwxr-x--- 2 leonardo.silva   leonardo.silva   4096 Nov 22 20:02 leonardo.silva
+drwxr-x--- 2 maxwell.carvalho maxwell.carvalho 4096 Nov 22 20:04 maxwell.carvalho
+drwxr-x--- 2 samuel.souza     samuel.souza     4096 Nov 22 20:03 samuel.souza
+```
+
+### g7-pc3-vm2
+
+```text
+leonardo.silva:x:1001:1001::/home/leonardo.silva:/bin/bash
+samuel.souza:x:1002:1002::/home/samuel.souza:/bin/bash
+david.oliveira:x:1003:1003::/home/david.oliveira:/bin/bash
+maxwell.carvalho:x:1004:1004::/home/maxwell.carvalho:/bin/bash
+total 20
+drwxr-x--- 4 administrador    administrador    4096 Dec  2 10:35 administrador
+drwxr-x--- 2 david.oliveira   david.oliveira   4096 Nov 22 20:03 david.oliveira
+drwxr-x--- 2 leonardo.silva   leonardo.silva   4096 Nov 22 20:02 leonardo.silva
+drwxr-x--- 2 maxwell.carvalho maxwell.carvalho 4096 Nov 22 20:04 maxwell.carvalho
+drwxr-x--- 2 samuel.souza     samuel.souza     4096 Nov 22 20:03 samuel.souza
+```
+
+### g7-pc4-vm1
+
+```text
+leonardo.silva:x:1001:1001::/home/leonardo.silva:/bin/bash
+samuel.souza:x:1002:1002::/home/samuel.souza:/bin/bash
+david.oliveira:x:1003:1003::/home/david.oliveira:/bin/bash
+maxwell.carvalho:x:1004:1004::/home/maxwell.carvalho:/bin/bash
+total 20
+drwxr-x--- 4 administrador    administrador    4096 Dec  2 10:35 administrador
+drwxr-x--- 2 david.oliveira   david.oliveira   4096 Nov 22 20:03 david.oliveira
+drwxr-x--- 2 leonardo.silva   leonardo.silva   4096 Nov 22 20:02 leonardo.silva
+drwxr-x--- 2 maxwell.carvalho maxwell.carvalho 4096 Nov 22 20:04 maxwell.carvalho
+drwxr-x--- 2 samuel.souza     samuel.souza     4096 Nov 22 20:03 samuel.souza
+```
+
+### g7-pc4-vm2
+
+```text
+leonardo.silva:x:1001:1001::/home/leonardo.silva:/bin/bash
+samuel.souza:x:1002:1002::/home/samuel.souza:/bin/bash
+david.oliveira:x:1003:1003::/home/david.oliveira:/bin/bash
+maxwell.carvalho:x:1004:1004::/home/maxwell.carvalho:/bin/bash
+total 20
+drwxr-x--- 4 administrador    administrador    4096 Dec  2 10:35 administrador
+drwxr-x--- 2 david.oliveira   david.oliveira   4096 Nov 22 20:03 david.oliveira
+drwxr-x--- 2 leonardo.silva   leonardo.silva   4096 Nov 22 20:02 leonardo.silva
+drwxr-x--- 2 maxwell.carvalho maxwell.carvalho 4096 Nov 22 20:04 maxwell.carvalho
+drwxr-x--- 2 samuel.souza     samuel.souza     4096 Nov 22 20:03 samuel.souza
+```

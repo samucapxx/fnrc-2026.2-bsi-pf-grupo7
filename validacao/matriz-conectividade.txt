@@ -1,0 +1,112 @@
+ssh : Warning: Permanently added '[127.0.0.1]:5223' (ED25519) to the list of known hosts.
+No linha:9 caractere:8
++   $r = ssh @o -p $p administrador@127.0.0.1 "bash matriz.sh" 2>&1
++        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Warning: Perman...of known hosts.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+g7-pc1-vm1 -> g7-pc1-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc1-vm1 -> g7-pc2-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc1-vm1 -> g7-pc2-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc1-vm1 -> g7-pc3-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc1-vm1 -> g7-pc3-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc1-vm1 -> g7-pc4-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc1-vm1 -> g7-pc4-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+ssh : Warning: Permanently added '[127.0.0.1]:5224' (ED25519) to the list of known hosts.
+No linha:9 caractere:8
++   $r = ssh @o -p $p administrador@127.0.0.1 "bash matriz.sh" 2>&1
++        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Warning: Perman...of known hosts.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+g7-pc1-vm2 -> g7-pc1-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc1-vm2 -> g7-pc2-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc1-vm2 -> g7-pc2-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc1-vm2 -> g7-pc3-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc1-vm2 -> g7-pc3-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc1-vm2 -> g7-pc4-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc1-vm2 -> g7-pc4-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+ssh : Warning: Permanently added '[127.0.0.1]:5231' (ED25519) to the list of known hosts.
+No linha:9 caractere:8
++   $r = ssh @o -p $p administrador@127.0.0.1 "bash matriz.sh" 2>&1
++        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Warning: Perman...of known hosts.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+g7-pc2-vm1 -> g7-pc1-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc2-vm1 -> g7-pc1-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc2-vm1 -> g7-pc2-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc2-vm1 -> g7-pc3-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc2-vm1 -> g7-pc3-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc2-vm1 -> g7-pc4-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc2-vm1 -> g7-pc4-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+ssh : Warning: Permanently added '[127.0.0.1]:5232' (ED25519) to the list of known hosts.
+No linha:9 caractere:8
++   $r = ssh @o -p $p administrador@127.0.0.1 "bash matriz.sh" 2>&1
++        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Warning: Perman...of known hosts.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+g7-pc2-vm2 -> g7-pc1-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc2-vm2 -> g7-pc1-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc2-vm2 -> g7-pc2-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc2-vm2 -> g7-pc3-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc2-vm2 -> g7-pc3-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc2-vm2 -> g7-pc4-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc2-vm2 -> g7-pc4-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+ssh : Warning: Permanently added '[127.0.0.1]:5233' (ED25519) to the list of known hosts.
+No linha:9 caractere:8
++   $r = ssh @o -p $p administrador@127.0.0.1 "bash matriz.sh" 2>&1
++        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Warning: Perman...of known hosts.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+g7-pc3-vm1 -> g7-pc1-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc3-vm1 -> g7-pc1-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc3-vm1 -> g7-pc2-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc3-vm1 -> g7-pc2-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc3-vm1 -> g7-pc3-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc3-vm1 -> g7-pc4-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc3-vm1 -> g7-pc4-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+ssh : Warning: Permanently added '[127.0.0.1]:5234' (ED25519) to the list of known hosts.
+No linha:9 caractere:8
++   $r = ssh @o -p $p administrador@127.0.0.1 "bash matriz.sh" 2>&1
++        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Warning: Perman...of known hosts.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+g7-pc3-vm2 -> g7-pc1-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc3-vm2 -> g7-pc1-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc3-vm2 -> g7-pc2-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc3-vm2 -> g7-pc2-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc3-vm2 -> g7-pc3-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc3-vm2 -> g7-pc4-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc3-vm2 -> g7-pc4-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+ssh : Warning: Permanently added '[127.0.0.1]:5235' (ED25519) to the list of known hosts.
+No linha:9 caractere:8
++   $r = ssh @o -p $p administrador@127.0.0.1 "bash matriz.sh" 2>&1
++        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Warning: Perman...of known hosts.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+g7-pc4-vm1 -> g7-pc1-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc4-vm1 -> g7-pc1-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc4-vm1 -> g7-pc2-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc4-vm1 -> g7-pc2-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc4-vm1 -> g7-pc3-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc4-vm1 -> g7-pc3-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc4-vm1 -> g7-pc4-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+ssh : Warning: Permanently added '[127.0.0.1]:5236' (ED25519) to the list of known hosts.
+No linha:9 caractere:8
++   $r = ssh @o -p $p administrador@127.0.0.1 "bash matriz.sh" 2>&1
++        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Warning: Perman...of known hosts.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+g7-pc4-vm2 -> g7-pc1-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc4-vm2 -> g7-pc1-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc4-vm2 -> g7-pc2-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc4-vm2 -> g7-pc2-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc4-vm2 -> g7-pc3-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc4-vm2 -> g7-pc3-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc4-vm2 -> g7-pc4-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
