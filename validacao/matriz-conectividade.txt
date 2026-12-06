@@ -1,0 +1,63 @@
+g7-pc1-vm1 -> g7-pc1-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc1-vm1 -> g7-pc2-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc1-vm1 -> g7-pc2-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc1-vm1 -> g7-pc3-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc1-vm1 -> g7-pc3-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc1-vm1 -> g7-pc4-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc1-vm1 -> g7-pc4-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+
+g7-pc1-vm2 -> g7-pc1-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc1-vm2 -> g7-pc2-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc1-vm2 -> g7-pc2-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc1-vm2 -> g7-pc3-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc1-vm2 -> g7-pc3-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc1-vm2 -> g7-pc4-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc1-vm2 -> g7-pc4-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+
+g7-pc2-vm1 -> g7-pc1-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc2-vm1 -> g7-pc1-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc2-vm1 -> g7-pc2-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc2-vm1 -> g7-pc3-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc2-vm1 -> g7-pc3-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc2-vm1 -> g7-pc4-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc2-vm1 -> g7-pc4-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+
+g7-pc2-vm2 -> g7-pc1-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc2-vm2 -> g7-pc1-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc2-vm2 -> g7-pc2-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc2-vm2 -> g7-pc3-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc2-vm2 -> g7-pc3-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc2-vm2 -> g7-pc4-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc2-vm2 -> g7-pc4-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+
+g7-pc3-vm1 -> g7-pc1-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc3-vm1 -> g7-pc1-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc3-vm1 -> g7-pc2-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc3-vm1 -> g7-pc2-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc3-vm1 -> g7-pc3-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc3-vm1 -> g7-pc4-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc3-vm1 -> g7-pc4-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+
+g7-pc3-vm2 -> g7-pc1-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc3-vm2 -> g7-pc1-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc3-vm2 -> g7-pc2-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc3-vm2 -> g7-pc2-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc3-vm2 -> g7-pc3-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc3-vm2 -> g7-pc4-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc3-vm2 -> g7-pc4-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+
+g7-pc4-vm1 -> g7-pc1-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc4-vm1 -> g7-pc1-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc4-vm1 -> g7-pc2-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc4-vm1 -> g7-pc2-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc4-vm1 -> g7-pc3-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc4-vm1 -> g7-pc3-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc4-vm1 -> g7-pc4-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+
+g7-pc4-vm2 -> g7-pc1-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc4-vm2 -> g7-pc1-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc4-vm2 -> g7-pc2-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc4-vm2 -> g7-pc2-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc4-vm2 -> g7-pc3-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc4-vm2 -> g7-pc3-vm2 | IP:ok apelido:ok FQDN:ok ssh22:ok
+g7-pc4-vm2 -> g7-pc4-vm1 | IP:ok apelido:ok FQDN:ok ssh22:ok

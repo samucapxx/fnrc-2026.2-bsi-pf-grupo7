@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" font-family="Arial, Helvetica, sans-serif" font-size="13">
+  <rect width="1000" height="480" fill="#ffffff"/>
+  <text x="500" y="28" text-anchor="middle" font-size="18" font-weight="bold">Grupo 7 — Topologia (192.168.26.112/28, sem gateway)</text>
+
+  <!-- switch -->
+  <rect x="350" y="55" width="300" height="50" rx="6" fill="#dbe9f7" stroke="#2b5d8a" stroke-width="2"/>
+  <text x="500" y="76" text-anchor="middle" font-weight="bold">Switch do laboratório</text>
+  <text x="500" y="94" text-anchor="middle" font-size="12">rede física 172.20.20.0/22</text>
+
+  <!-- links -->
+  <g stroke="#2b5d8a" stroke-width="2">
+    <line x1="500" y1="105" x2="140" y2="190"/>
+    <line x1="500" y1="105" x2="380" y2="190"/>
+    <line x1="500" y1="105" x2="620" y2="190"/>
+    <line x1="500" y1="105" x2="860" y2="190"/>
+  </g>
+  <text x="500" y="150" text-anchor="middle" font-size="12" fill="#2b5d8a" stroke="#fff" stroke-width="4" paint-order="stroke">enp0s3 · Placa em Ponte (Bridge)</text>
+
+  <!-- PC1 -->
+  <rect x="30" y="190" width="220" height="250" rx="8" fill="#f5f5f5" stroke="#555" stroke-width="2"/>
+  <text x="140" y="215" text-anchor="middle" font-weight="bold" font-size="15">PC1</text>
+  <rect x="45" y="230" width="190" height="95" rx="6" fill="#fff4d6" stroke="#b58900"/>
+  <text x="140" y="252" text-anchor="middle" font-weight="bold">g7-pc1-vm1 (VM1)</text>
+  <text x="140" y="272" text-anchor="middle">192.168.26.113/28</text>
+  <text x="140" y="292" text-anchor="middle" font-size="11">g7-pc1-vm1.grupo7.bsi-26-2.maceio.lab</text>
+  <rect x="45" y="335" width="190" height="95" rx="6" fill="#fff4d6" stroke="#b58900"/>
+  <text x="140" y="357" text-anchor="middle" font-weight="bold">g7-pc1-vm2 (VM2)</text>
+  <text x="140" y="377" text-anchor="middle">192.168.26.114/28</text>
+  <text x="140" y="397" text-anchor="middle" font-size="11">g7-pc1-vm2.grupo7.bsi-26-2.maceio.lab</text>
+
+  <!-- PC2 -->
+  <rect x="270" y="190" width="220" height="250" rx="8" fill="#f5f5f5" stroke="#555" stroke-width="2"/>
+  <text x="380" y="215" text-anchor="middle" font-weight="bold" font-size="15">PC2</text>
+  <rect x="285" y="230" width="190" height="95" rx="6" fill="#fff4d6" stroke="#b58900"/>
+  <text x="380" y="252" text-anchor="middle" font-weight="bold">g7-pc2-vm1 (VM3)</text>
+  <text x="380" y="272" text-anchor="middle">192.168.26.115/28</text>
+  <text x="380" y="292" text-anchor="middle" font-size="11">g7-pc2-vm1.grupo7.bsi-26-2.maceio.lab</text>
+  <rect x="285" y="335" width="190" height="95" rx="6" fill="#fff4d6" stroke="#b58900"/>
+  <text x="380" y="357" text-anchor="middle" font-weight="bold">g7-pc2-vm2 (VM4)</text>
+  <text x="380" y="377" text-anchor="middle">192.168.26.116/28</text>
+  <text x="380" y="397" text-anchor="middle" font-size="11">g7-pc2-vm2.grupo7.bsi-26-2.maceio.lab</text>
+
+  <!-- PC3 -->
+  <rect x="510" y="190" width="220" height="250" rx="8" fill="#f5f5f5" stroke="#555" stroke-width="2"/>
+  <text x="620" y="215" text-anchor="middle" font-weight="bold" font-size="15">PC3</text>
+  <rect x="525" y="230" width="190" height="95" rx="6" fill="#fff4d6" stroke="#b58900"/>
+  <text x="620" y="252" text-anchor="middle" font-weight="bold">g7-pc3-vm1 (VM5)</text>
+  <text x="620" y="272" text-anchor="middle">192.168.26.117/28</text>
+  <text x="620" y="292" text-anchor="middle" font-size="11">g7-pc3-vm1.grupo7.bsi-26-2.maceio.lab</text>
+  <rect x="525" y="335" width="190" height="95" rx="6" fill="#fff4d6" stroke="#b58900"/>
+  <text x="620" y="357" text-anchor="middle" font-weight="bold">g7-pc3-vm2 (VM6)</text>
+  <text x="620" y="377" text-anchor="middle">192.168.26.118/28</text>
+  <text x="620" y="397" text-anchor="middle" font-size="11">g7-pc3-vm2.grupo7.bsi-26-2.maceio.lab</text>
+
+  <!-- PC4 -->
+  <rect x="750" y="190" width="220" height="250" rx="8" fill="#f5f5f5" stroke="#555" stroke-width="2"/>
+  <text x="860" y="215" text-anchor="middle" font-weight="bold" font-size="15">PC4</text>
+  <rect x="765" y="230" width="190" height="95" rx="6" fill="#fff4d6" stroke="#b58900"/>
+  <text x="860" y="252" text-anchor="middle" font-weight="bold">g7-pc4-vm1 (VM7)</text>
+  <text x="860" y="272" text-anchor="middle">192.168.26.119/28</text>
+  <text x="860" y="292" text-anchor="middle" font-size="11">g7-pc4-vm1.grupo7.bsi-26-2.maceio.lab</text>
+  <rect x="765" y="335" width="190" height="95" rx="6" fill="#fff4d6" stroke="#b58900"/>
+  <text x="860" y="357" text-anchor="middle" font-weight="bold">g7-pc4-vm2 (VM8)</text>
+  <text x="860" y="377" text-anchor="middle">192.168.26.120/28</text>
+  <text x="860" y="397" text-anchor="middle" font-size="11">g7-pc4-vm2.grupo7.bsi-26-2.maceio.lab</text>
+
+  <text x="500" y="466" text-anchor="middle" font-size="12" fill="#444">Rede 192.168.26.112/28 · broadcast 192.168.26.127 · domínio grupo7.bsi-26-2.maceio.lab · sem gateway</text>
+</svg>
