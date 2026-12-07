@@ -44,6 +44,8 @@ drwxr-x--- 2 maxwell.carvalho maxwell.carvalho 4096 Nov 22 20:04 maxwell.carvalh
 drwxr-x--- 2 samuel.souza     samuel.souza     4096 Nov 22 20:03 samuel.souza
 ```
 
+![Usuários de g7-pc1-vm1](imagens/g7-pc1-vm1_usuarios.png)
+
 ### g7-pc1-vm2
 
 ```text
@@ -58,6 +60,8 @@ drwxr-x--- 2 leonardo.silva   leonardo.silva   4096 Nov 22 20:02 leonardo.silva
 drwxr-x--- 2 maxwell.carvalho maxwell.carvalho 4096 Nov 22 20:04 maxwell.carvalho
 drwxr-x--- 2 samuel.souza     samuel.souza     4096 Nov 22 20:03 samuel.souza
 ```
+
+![Usuários de g7-pc1-vm2](imagens/g7-pc1-vm2_usuarios.png)
 
 ### g7-pc2-vm1
 
@@ -74,6 +78,8 @@ drwxr-x--- 2 maxwell.carvalho maxwell.carvalho 4096 Nov 22 20:04 maxwell.carvalh
 drwxr-x--- 2 samuel.souza     samuel.souza     4096 Nov 22 20:03 samuel.souza
 ```
 
+![Usuários de g7-pc2-vm1](imagens/g7-pc2-vm1_usuarios.png)
+
 ### g7-pc2-vm2
 
 ```text
@@ -88,6 +94,8 @@ drwxr-x--- 2 leonardo.silva   leonardo.silva   4096 Nov 22 20:02 leonardo.silva
 drwxr-x--- 2 maxwell.carvalho maxwell.carvalho 4096 Nov 22 20:04 maxwell.carvalho
 drwxr-x--- 2 samuel.souza     samuel.souza     4096 Nov 22 20:03 samuel.souza
 ```
+
+![Usuários de g7-pc2-vm2](imagens/g7-pc2-vm2_usuarios.png)
 
 ### g7-pc3-vm1
 
@@ -104,6 +112,8 @@ drwxr-x--- 2 maxwell.carvalho maxwell.carvalho 4096 Nov 22 20:04 maxwell.carvalh
 drwxr-x--- 2 samuel.souza     samuel.souza     4096 Nov 22 20:03 samuel.souza
 ```
 
+![Usuários de g7-pc3-vm1](imagens/g7-pc3-vm1_usuarios.png)
+
 ### g7-pc3-vm2
 
 ```text
@@ -118,6 +128,8 @@ drwxr-x--- 2 leonardo.silva   leonardo.silva   4096 Nov 22 20:02 leonardo.silva
 drwxr-x--- 2 maxwell.carvalho maxwell.carvalho 4096 Nov 22 20:04 maxwell.carvalho
 drwxr-x--- 2 samuel.souza     samuel.souza     4096 Nov 22 20:03 samuel.souza
 ```
+
+![Usuários de g7-pc3-vm2](imagens/g7-pc3-vm2_usuarios.png)
 
 ### g7-pc4-vm1
 
@@ -134,6 +146,8 @@ drwxr-x--- 2 maxwell.carvalho maxwell.carvalho 4096 Nov 22 20:04 maxwell.carvalh
 drwxr-x--- 2 samuel.souza     samuel.souza     4096 Nov 22 20:03 samuel.souza
 ```
 
+![Usuários de g7-pc4-vm1](imagens/g7-pc4-vm1_usuarios.png)
+
 ### g7-pc4-vm2
 
 ```text
@@ -148,3 +162,5 @@ drwxr-x--- 2 leonardo.silva   leonardo.silva   4096 Nov 22 20:02 leonardo.silva
 drwxr-x--- 2 maxwell.carvalho maxwell.carvalho 4096 Nov 22 20:04 maxwell.carvalho
 drwxr-x--- 2 samuel.souza     samuel.souza     4096 Nov 22 20:03 samuel.souza
 ```
+
+![Usuários de g7-pc4-vm2](imagens/g7-pc4-vm2_usuarios.png)

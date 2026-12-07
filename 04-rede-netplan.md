@@ -6,7 +6,7 @@ Referência: [Roteiro 05](https://github.com/alaelson/fnrc_bsi_2026.2/blob/main/
 
 Com a VM desligada: **Configurações → Rede → Adaptador 1 → Conectado a: Placa em Ponte**, selecionando a placa de rede física do PC.
 
-![Placa em Ponte no PC1](imagens/pc1_virtualbox_bridge.png)
+> A captura da tela de Rede do VirtualBox com **Placa em Ponte** será adicionada no laboratório. Nos testes em casa, o Adaptador 1 ficou em **Rede Interna** (`g7-teste`), que faz o papel do switch.
 
 ## Netplan
 
@@ -89,6 +89,8 @@ network:
         - 192.168.26.113/28
 ```
 
+![IP e Netplan de g7-pc1-vm1](imagens/g7-pc1-vm1_rede.png)
+
 ### g7-pc1-vm2
 
 ```text
@@ -106,6 +108,8 @@ network:
       addresses:
         - 192.168.26.114/28
 ```
+
+![IP e Netplan de g7-pc1-vm2](imagens/g7-pc1-vm2_rede.png)
 
 ### g7-pc2-vm1
 
@@ -125,6 +129,8 @@ network:
         - 192.168.26.115/28
 ```
 
+![IP e Netplan de g7-pc2-vm1](imagens/g7-pc2-vm1_rede.png)
+
 ### g7-pc2-vm2
 
 ```text
@@ -142,6 +148,8 @@ network:
       addresses:
         - 192.168.26.116/28
 ```
+
+![IP e Netplan de g7-pc2-vm2](imagens/g7-pc2-vm2_rede.png)
 
 ### g7-pc3-vm1
 
@@ -161,6 +169,8 @@ network:
         - 192.168.26.117/28
 ```
 
+![IP e Netplan de g7-pc3-vm1](imagens/g7-pc3-vm1_rede.png)
+
 ### g7-pc3-vm2
 
 ```text
@@ -178,6 +188,8 @@ network:
       addresses:
         - 192.168.26.118/28
 ```
+
+![IP e Netplan de g7-pc3-vm2](imagens/g7-pc3-vm2_rede.png)
 
 ### g7-pc4-vm1
 
@@ -197,6 +209,8 @@ network:
         - 192.168.26.119/28
 ```
 
+![IP e Netplan de g7-pc4-vm1](imagens/g7-pc4-vm1_rede.png)
+
 ### g7-pc4-vm2
 
 ```text
@@ -214,3 +228,5 @@ network:
       addresses:
         - 192.168.26.120/28
 ```
+
+![IP e Netplan de g7-pc4-vm2](imagens/g7-pc4-vm2_rede.png)

@@ -57,6 +57,10 @@ $ getent hosts g7-pc4-vm2 g7-pc1-vm1
 192.168.26.113  g7-pc1-vm1.grupo7.bsi-26-2.maceio.lab g7-pc1-vm1 g7-pc1-vm1
 ```
 
+![Hostname e /etc/hosts de g7-pc1-vm1](imagens/g7-pc1-vm1_hosts.png)
+
+![Resolução com getent hosts de g7-pc1-vm1](imagens/g7-pc1-vm1_getent.png)
+
 ### g7-pc1-vm2
 
 ```text
@@ -69,6 +73,10 @@ $ getent hosts g7-pc4-vm2 g7-pc1-vm1
 192.168.26.120  g7-pc4-vm2.grupo7.bsi-26-2.maceio.lab g7-pc4-vm2
 192.168.26.113  g7-pc1-vm1.grupo7.bsi-26-2.maceio.lab g7-pc1-vm1
 ```
+
+![Hostname e /etc/hosts de g7-pc1-vm2](imagens/g7-pc1-vm2_hosts.png)
+
+![Resolução com getent hosts de g7-pc1-vm2](imagens/g7-pc1-vm2_getent.png)
 
 ### g7-pc2-vm1
 
@@ -83,6 +91,10 @@ $ getent hosts g7-pc4-vm2 g7-pc1-vm1
 192.168.26.113  g7-pc1-vm1.grupo7.bsi-26-2.maceio.lab g7-pc1-vm1
 ```
 
+![Hostname e /etc/hosts de g7-pc2-vm1](imagens/g7-pc2-vm1_hosts.png)
+
+![Resolução com getent hosts de g7-pc2-vm1](imagens/g7-pc2-vm1_getent.png)
+
 ### g7-pc2-vm2
 
 ```text
@@ -95,6 +107,10 @@ $ getent hosts g7-pc4-vm2 g7-pc1-vm1
 192.168.26.120  g7-pc4-vm2.grupo7.bsi-26-2.maceio.lab g7-pc4-vm2
 192.168.26.113  g7-pc1-vm1.grupo7.bsi-26-2.maceio.lab g7-pc1-vm1
 ```
+
+![Hostname e /etc/hosts de g7-pc2-vm2](imagens/g7-pc2-vm2_hosts.png)
+
+![Resolução com getent hosts de g7-pc2-vm2](imagens/g7-pc2-vm2_getent.png)
 
 ### g7-pc3-vm1
 
@@ -109,6 +125,10 @@ $ getent hosts g7-pc4-vm2 g7-pc1-vm1
 192.168.26.113  g7-pc1-vm1.grupo7.bsi-26-2.maceio.lab g7-pc1-vm1
 ```
 
+![Hostname e /etc/hosts de g7-pc3-vm1](imagens/g7-pc3-vm1_hosts.png)
+
+![Resolução com getent hosts de g7-pc3-vm1](imagens/g7-pc3-vm1_getent.png)
+
 ### g7-pc3-vm2
 
 ```text
@@ -121,6 +141,10 @@ $ getent hosts g7-pc4-vm2 g7-pc1-vm1
 192.168.26.120  g7-pc4-vm2.grupo7.bsi-26-2.maceio.lab g7-pc4-vm2
 192.168.26.113  g7-pc1-vm1.grupo7.bsi-26-2.maceio.lab g7-pc1-vm1
 ```
+
+![Hostname e /etc/hosts de g7-pc3-vm2](imagens/g7-pc3-vm2_hosts.png)
+
+![Resolução com getent hosts de g7-pc3-vm2](imagens/g7-pc3-vm2_getent.png)
 
 ### g7-pc4-vm1
 
@@ -135,6 +159,10 @@ $ getent hosts g7-pc4-vm2 g7-pc1-vm1
 192.168.26.113  g7-pc1-vm1.grupo7.bsi-26-2.maceio.lab g7-pc1-vm1
 ```
 
+![Hostname e /etc/hosts de g7-pc4-vm1](imagens/g7-pc4-vm1_hosts.png)
+
+![Resolução com getent hosts de g7-pc4-vm1](imagens/g7-pc4-vm1_getent.png)
+
 ### g7-pc4-vm2
 
 ```text
@@ -148,3 +176,7 @@ $ getent hosts g7-pc4-vm2 g7-pc1-vm1
 192.168.26.120  g7-pc4-vm2.grupo7.bsi-26-2.maceio.lab g7-pc4-vm2 g7-pc4-vm2
 192.168.26.113  g7-pc1-vm1.grupo7.bsi-26-2.maceio.lab g7-pc1-vm1
 ```
+
+![Hostname e /etc/hosts de g7-pc4-vm2](imagens/g7-pc4-vm2_hosts.png)
+
+![Resolução com getent hosts de g7-pc4-vm2](imagens/g7-pc4-vm2_getent.png)
