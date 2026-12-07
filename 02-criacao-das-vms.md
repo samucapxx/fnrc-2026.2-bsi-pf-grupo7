@@ -161,6 +161,10 @@ sudo apt upgrade -y
 sudo apt install -y net-tools traceroute
 ```
 
+![apt update e upgrade](imagens/preparacao-01-apt-update-upgrade.png)
+![Instalação de net-tools e traceroute](imagens/preparacao-02-apt-install-net-tools.png)
+![Kernel, disco e memória](imagens/preparacao-03-uname-df-free.png)
+
 - `validacao/validacao-pf.sh` do **Grupo 7** (não o original, que é do Grupo 0), copiado para a pasta do `administrador`.
 - `scripts/configurar-vm.sh`, na mesma pasta.
 - Os 4 usuários dos integrantes, com a **mesma senha nas 8 VMs**:
