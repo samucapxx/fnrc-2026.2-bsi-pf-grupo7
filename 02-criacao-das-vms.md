@@ -33,9 +33,125 @@ Pastas no PC: ISO e `.ova` em `C:\2026.2\BSI\VM\original`; VMs em `C:\2026.2\BSI
 
 ## 3. Fase A — preparar a VM base (um PC)
 
-### 3.1 Instalação
+### 3.1 Instalação passo a passo
 
-Siga o Roteiro 01 com o nome `ubuntu-base`, 1536 MB de RAM, 1 CPU, disco de 32 GB (VDI dinâmico), LVM e **Install OpenSSH Server**. Mantenha a rede em **NAT**.
+A VM base foi instalada no **PC1** a partir da ISO `ubuntu-22.04.5-live-server-amd64.iso`. O instalador foi usado com a rede em NAT; os valores abaixo são os usados no projeto. A VM chamou-se `g7-pc1-vm1` na instalação (o hostname definitivo é aplicado depois pelo `configurar-vm.sh`).
+
+#### Criar a VM no VirtualBox
+
+1. **Nome e ISO.** Nome `g7-pc1-vm1`, ISO do Ubuntu Server 22.04.5, tipo Linux / Ubuntu, "Proceed with Unattended Installation" **desmarcado**. O VirtualBox lista a versão como "Ubuntu 22.10 (Kinetic Kudu)", o que não interfere.
+
+   ![Nome e ISO](imagens/instalacao-01-assistente-nome-iso.png)
+
+2. **Hardware.** 1536 MB de RAM e 1 CPU (a RAM é reduzida para 512 MB no final), sem EFI.
+
+   ![Hardware](imagens/instalacao-02-assistente-hardware.png)
+
+3. **Disco.** Novo disco VDI de 32 GB, alocado dinamicamente.
+
+   ![Disco virtual](imagens/instalacao-03-assistente-disco.png)
+
+#### Instalar o Ubuntu Server
+
+4. **Boot.** No GRUB, "Try or Install Ubuntu Server".
+
+   ![GRUB](imagens/instalacao-04-boot-grub.png)
+
+5. **Idioma e atualização do instalador.** Idioma Português; na tela de atualização do instalador, "Continue without updating".
+
+   ![Idioma](imagens/instalacao-05-idioma.png)
+   ![Atualização do instalador](imagens/instalacao-06-atualizacao-instalador.png)
+
+6. **Teclado.** Portuguese (Brazil), variante Portuguese (Brazil).
+
+   ![Teclado](imagens/instalacao-07-teclado.png)
+
+7. **Tipo de instalação.** Ubuntu Server (não minimizado), sem drivers de terceiros.
+
+   ![Tipo de instalação](imagens/instalacao-08-tipo-instalacao.png)
+
+8. **Rede, proxy e mirror.** A interface `enp0s3` pegou `10.0.2.15/24` por DHCP (NAT). Proxy em branco e mirror padrão.
+
+   ![Rede](imagens/instalacao-09-rede.png)
+   ![Proxy](imagens/instalacao-10-proxy.png)
+   ![Mirror](imagens/instalacao-11-mirror.png)
+
+   > Se o instalador falhar nesta fase por causa da rede, desmarque **Virtual Cable Connected** no adaptador (Configurações → Rede), instale offline e reative o cabo depois do primeiro boot (passo 14). Foi o que funcionou no PC1.
+
+#### Particionamento LVM (layout personalizado)
+
+9. **Armazenamento.** "Custom storage layout".
+
+   ![Armazenamento guiado](imagens/instalacao-12-armazenamento-guiado.png)
+
+10. **Partição `/boot`.** Em *free space* → *Add GPT Partition*: 1G, ext4, montada em `/boot`.
+
+    ![Menu da partição](imagens/instalacao-13-particao-boot-menu.png)
+    ![Partição /boot](imagens/instalacao-14-particao-boot.png)
+    ![Resumo](imagens/instalacao-15-particao-boot-resumo.png)
+
+11. **Partição para o LVM.** O restante do disco (~31 GB) em outra partição GPT, deixada **não formatada**.
+
+    ![Partição LVM](imagens/instalacao-16-particao-lvm.png)
+    ![Partição livre](imagens/instalacao-17-particao-lvm-livre.png)
+
+12. **Volume group.** *Create volume group (LVM)* com essa partição, nome `ubuntu-vg`, sem criptografia.
+
+    ![Criar VG](imagens/instalacao-18-volume-group.png)
+    ![VG criado](imagens/instalacao-19-volume-group-criado.png)
+
+13. **Volumes lógicos.** No `ubuntu-vg` → *Criar volume lógico*:
+    - `ubuntu-lv`: 29G, ext4, montado em `/`;
+    - `swap-lv`: o restante (~1,996G), formato swap.
+
+    ![Menu do LV](imagens/instalacao-20-volume-logico-menu.png)
+    ![ubuntu-lv](imagens/instalacao-21-volume-logico-raiz.png)
+    ![Resumo parcial](imagens/instalacao-22-volume-logico-resumo.png)
+    ![swap-lv](imagens/instalacao-23-volume-logico-swap.png)
+
+    Resultado final: `/` 29G (LVM), `/boot` 1G (partição) e swap ~2G (LVM). Confirme a ação destrutiva com *Continue*.
+
+    ![Armazenamento final](imagens/instalacao-24-armazenamento-final.png)
+    ![Confirmação](imagens/instalacao-25-confirmar-destrutivo.png)
+
+#### Perfil, SSH e conclusão
+
+14. **Perfil.** Nome `administrador`, servidor `g7-pc1-vm1`, usuário `administrador` e a senha do projeto (ver README).
+
+    ![Perfil](imagens/instalacao-26-perfil.png)
+
+15. **Ubuntu Pro.** "Skip Ubuntu Pro setup for now".
+
+    ![Ubuntu Pro](imagens/instalacao-27-ubuntu-pro.png)
+
+16. **SSH.** Marcar **Install OpenSSH server** (autenticação por senha habilitada). Não instalar snaps.
+
+    ![SSH](imagens/instalacao-28-ssh.png)
+
+17. **Fim da instalação.** Quando aparecer "Installation complete!", escolha *Reboot Now*. Ao pedir para remover a mídia, o `Failed unmounting /cdrom` é normal: aperte Enter.
+
+    ![Instalação concluída](imagens/instalacao-29-instalacao-concluida.png)
+    ![Remover mídia](imagens/instalacao-30-remover-midia.png)
+
+18. **Cabo virtual.** Se a instalação foi feita offline, reative **Virtual Cable Connected** no adaptador 1 (NAT).
+
+    ![Cabo virtual](imagens/instalacao-31-rede-cabo-virtual.png)
+
+19. **Primeiro login.** O boot mostra "Wait for Network to be Configured" por um tempo quando não há cabo; é esperado. Entre como `administrador`.
+
+    ![Login](imagens/instalacao-32-primeiro-boot-login.png)
+    ![Senha](imagens/instalacao-33-login-senha.png)
+
+#### Reduzir a memória e clonar
+
+20. **RAM de 512 MB.** Com a VM desligada, Configurações → Sistema → Placa-Mãe: Base Memory **512 MB**.
+
+    ![Memória 512 MB](imagens/instalacao-34-memoria-512mb.png)
+
+21. **Clonar.** Clique direito na VM → *Clonar…* → clone completo (política de MAC: apenas placas NAT).
+
+    ![Menu de clone](imagens/instalacao-35-menu-clonar.png)
+    ![Assistente de clone](imagens/instalacao-36-assistente-clone.png)
 
 ### 3.2 O que a base já leva (igual nas 8 VMs)
 
@@ -44,6 +160,10 @@ sudo apt update
 sudo apt upgrade -y
 sudo apt install -y net-tools traceroute
 ```
+
+![apt update e upgrade](imagens/preparacao-01-apt-update-upgrade.png)
+![Instalação de net-tools e traceroute](imagens/preparacao-02-apt-install-net-tools.png)
+![Kernel, disco e memória](imagens/preparacao-03-uname-df-free.png)
 
 - `validacao/validacao-pf.sh` do **Grupo 7** (não o original, que é do Grupo 0), copiado para a pasta do `administrador`.
 - `scripts/configurar-vm.sh`, na mesma pasta.
@@ -202,24 +322,53 @@ sudo bash configurar-vm.sh <PC> <VM>      # ex.: sudo bash configurar-vm.sh 1 1
 
 Para cada etapa: comando executado, saída e captura de tela.
 
-### Tamanho antes e depois da limpeza
+### Tamanho depois da limpeza
+
+Sistema de arquivos da VM base já limpa (kernel `5.15.0-204-generic`) e tamanho do disco virtual depois do `--compact`:
 
 ```text
-(saída de df -h / antes e depois)
+$ df -h /
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv   29G  2.3G   25G   9% /
 ```
 
-![Espaço em disco antes e depois](imagens/ubuntu-base_df.png)
+O arquivo `ubuntu-base.vdi` ocupa cerca de **2,7 GB** no Windows, embora o disco virtual tenha 32 GB, porque a alocação é dinâmica e o espaço livre foi zerado antes de compactar.
+
+<!-- Adicionar a captura em imagens/ubuntu-base_df.png e tirar o comentário:
+![Espaço em disco da VM base depois da limpeza](imagens/ubuntu-base_df.png)
+-->
 
 ### Exportação e hash do OVA
 
 ```text
-(saída de Get-FileHash)
+Algorithm : SHA256
+Hash      : 2F74182A7C462FF074DB60AEF2914FB057BAD55F71ABDD46E648E9C7E1BBD561
+Path      : C:\2026.2\BSI\VM\original\ubuntu-base-v2.ova
 ```
 
+<!-- Adicionar a captura em imagens/ubuntu-base_export_ova.png e tirar o comentário:
 ![Exportação do OVA](imagens/ubuntu-base_export_ova.png)
+-->
 
-### VMs no VirtualBox (um PC)
+### Registro das 8 VMs
 
+Console de cada VM depois de configurada. O `hostnamectl` mostra o nome completo, o `Machine ID` (diferente em cada VM, porque o script gera um novo) e o sistema; abaixo dele, o IP fixo de `enp0s3`.
+
+| Computador | VM 1 | VM 2 |
+|:--|:--|:--|
+| PC1 | ![g7-pc1-vm1](imagens/g7-pc1-vm1.png) | ![g7-pc1-vm2](imagens/g7-pc1-vm2.png) |
+| PC2 | ![g7-pc2-vm1](imagens/g7-pc2-vm1.png) | ![g7-pc2-vm2](imagens/g7-pc2-vm2.png) |
+| PC3 | ![g7-pc3-vm1](imagens/g7-pc3-vm1.png) | ![g7-pc3-vm2](imagens/g7-pc3-vm2.png) |
+| PC4 | ![g7-pc4-vm1](imagens/g7-pc4-vm1.png) | ![g7-pc4-vm2](imagens/g7-pc4-vm2.png) |
+
+<!-- Adicionar a captura da janela do VirtualBox com as VMs do PC e tirar o comentário:
 ![VMs do PC1 no VirtualBox](imagens/pc1_virtualbox_vms.png)
+-->
 
-(repetir a captura para PC2, PC3 e PC4; a captura de cada VM individual fica em `imagens/g7-pcY-vmZ_virtualbox.png`)
+## 8. Próxima etapa
+
+Com as oito VMs criadas e com identidade própria, criamos e verificamos as contas dos integrantes: [03-usuarios.md](03-usuarios.md).
+
+---
+
+[⬅️ Voltar ao planejamento](01-planejamento.md) • [Avançar para os usuários ➡️](03-usuarios.md)
