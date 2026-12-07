@@ -4,18 +4,19 @@ Referência: [Roteiro 03](https://github.com/alaelson/fnrc_bsi_2026.2/blob/main/
 
 ## 1. Padronização
 
-Nas oito VMs existem a conta `administrador` e uma conta para cada integrante. Todas seguem o formato `nome.sobrenome`, têm diretório pessoal em `/home/<usuário>` e usam o shell `/bin/bash`. A mesma senha vale nas oito VMs, para que qualquer integrante consiga entrar por SSH em qualquer máquina do grupo. A senha combinada pelo grupo não é registrada neste repositório.
+Nas oito VMs existem a conta `administrador` e uma conta para cada integrante. Todas seguem o formato `nome.sobrenome`, têm diretório pessoal em `/home/<usuário>` e usam o shell `/bin/bash`. A mesma senha vale nas oito VMs, para que qualquer integrante consiga entrar por SSH em qualquer máquina do grupo. A senha padrão do grupo é `adminifal`, a mesma da conta `administrador`.
 
-| Integrante | Usuário | Diretório pessoal | Shell |
-|:--|:--|:--|:--|
-| Leonardo Silva | `leonardo.silva` | `/home/leonardo.silva` | `/bin/bash` |
-| Samuel Lima de Souza | `samuel.souza` | `/home/samuel.souza` | `/bin/bash` |
-| David Emiliano de Oliveira | `david.oliveira` | `/home/david.oliveira` | `/bin/bash` |
-| Maxwell Barbosa de Carvalho Santo | `maxwell.carvalho` | `/home/maxwell.carvalho` | `/bin/bash` |
+| Integrante | Usuário | Diretório pessoal | Shell | Senha |
+|:--|:--|:--|:--|:--|
+| Administrador | `administrador` | `/home/administrador` | `/bin/bash` | `adminifal` |
+| Leonardo Silva | `leonardo.silva` | `/home/leonardo.silva` | `/bin/bash` | `adminifal` |
+| Samuel Lima de Souza | `samuel.souza` | `/home/samuel.souza` | `/bin/bash` | `adminifal` |
+| David Emiliano de Oliveira | `david.oliveira` | `/home/david.oliveira` | `/bin/bash` | `adminifal` |
+| Maxwell Barbosa de Carvalho Santo | `maxwell.carvalho` | `/home/maxwell.carvalho` | `/bin/bash` | `adminifal` |
 
 ## 2. Criação em lote
 
-Em vez de repetir o mesmo comando quatro vezes por VM, usamos um laço `for`. O `useradd -m -s /bin/bash` cria o usuário com o diretório pessoal (`-m`) e o shell definido (`-s`); o `passwd` em seguida pede a senha da conta.
+Em vez de repetir o mesmo comando quatro vezes por VM, usamos um laço `for`. O `useradd -m -s /bin/bash` cria o usuário com o diretório pessoal (`-m`) e o shell definido (`-s`); o `passwd` em seguida pede a senha da conta. Em cada conta digitamos a senha padrão do grupo (`adminifal`), duas vezes: a senha e a confirmação.
 
 ```bash
 for u in leonardo.silva samuel.souza david.oliveira maxwell.carvalho; do

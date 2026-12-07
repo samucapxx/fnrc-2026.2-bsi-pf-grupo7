@@ -202,20 +202,28 @@ sudo bash configurar-vm.sh <PC> <VM>      # ex.: sudo bash configurar-vm.sh 1 1
 
 Para cada etapa: comando executado, saída e captura de tela.
 
-### Tamanho antes e depois da limpeza
+### Tamanho depois da limpeza
+
+Sistema de arquivos da VM base já limpa (kernel `5.15.0-204-generic`) e tamanho do disco virtual depois do `--compact`:
 
 ```text
-(saída de df -h / antes e depois)
+$ df -h /
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv   29G  2.3G   25G   9% /
 ```
 
+O arquivo `ubuntu-base.vdi` ocupa cerca de **2,7 GB** no Windows, embora o disco virtual tenha 32 GB, porque a alocação é dinâmica e o espaço livre foi zerado antes de compactar.
+
 <!-- Adicionar a captura em imagens/ubuntu-base_df.png e tirar o comentário:
-![Espaço em disco antes e depois](imagens/ubuntu-base_df.png)
+![Espaço em disco da VM base depois da limpeza](imagens/ubuntu-base_df.png)
 -->
 
 ### Exportação e hash do OVA
 
 ```text
-(saída de Get-FileHash)
+Algorithm : SHA256
+Hash      : 2F74182A7C462FF074DB60AEF2914FB057BAD55F71ABDD46E648E9C7E1BBD561
+Path      : C:\2026.2\BSI\VM\original\ubuntu-base-v2.ova
 ```
 
 <!-- Adicionar a captura em imagens/ubuntu-base_export_ova.png e tirar o comentário:

@@ -37,6 +37,15 @@ Enunciado: <https://github.com/alaelson/fnrc_bsi_2026.2/tree/main/projeto-final>
 | VM7 | g7-pc4-vm1 | 192.168.26.119 | PC4 |
 | VM8 | g7-pc4-vm2 | 192.168.26.120 | PC4 |
 
+## 🔑 Acesso às VMs
+
+| Conta | Senha |
+|:--|:--|
+| `administrador` | `adminifal` |
+| `leonardo.silva`, `samuel.souza`, `david.oliveira`, `maxwell.carvalho` | `adminifal` |
+
+As oito VMs usam as mesmas contas e a mesma senha, para o acesso por SSH entre elas.
+
 ## 📁 Estrutura do repositório
 
 ```text
