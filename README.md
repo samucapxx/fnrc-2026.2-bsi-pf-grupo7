@@ -86,9 +86,9 @@ fnrc-2026.2-bsi-grupo7/
 
 Cada integrante registra abaixo as VMs que configurou. As contribuições também aparecem no histórico de commits.
 
-| Integrante | PC | VMs configuradas |
+| Integrante | PC | Atividades realizadas |
 |:--|:--:|:--|
-| Leonardo Silva | PC1 | g7-pc1-vm1 e g7-pc1-vm2 (VM base e clones) |
-| Samuel Lima de Souza | PC2 | g7-pc2-vm1 e g7-pc2-vm2 |
-| David Emiliano de Oliveira | PC3 | g7-pc3-vm1 e g7-pc3-vm2 |
-| Maxwell Barbosa de Carvalho Santo | PC4 | g7-pc4-vm1 e g7-pc4-vm2 |
+| Leonardo Silva | PC1 | Criação, limpeza e exportação da `ubuntu-base-v2.ova`; configuração de `g7-pc1-vm1` e `g7-pc1-vm2` |
+| Samuel Lima de Souza | PC2 | Estruturação do repositório, scripts de automação/validação e configuração de `g7-pc2-vm1` e `g7-pc2-vm2` |
+| David Emiliano de Oliveira | PC3 | Revisão da documentação, fechamento de checklist e validação de `g7-pc3-vm1` e `g7-pc3-vm2` |
+| Maxwell Barbosa de Carvalho Santo | PC4 | Configuração de `g7-pc4-vm1` e `g7-pc4-vm2`, testes de conectividade e validação em rede |
