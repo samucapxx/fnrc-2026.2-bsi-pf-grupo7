@@ -208,7 +208,9 @@ Para cada etapa: comando executado, saída e captura de tela.
 (saída de df -h / antes e depois)
 ```
 
+<!-- Adicionar a captura em imagens/ubuntu-base_df.png e tirar o comentário:
 ![Espaço em disco antes e depois](imagens/ubuntu-base_df.png)
+-->
 
 ### Exportação e hash do OVA
 
@@ -216,10 +218,29 @@ Para cada etapa: comando executado, saída e captura de tela.
 (saída de Get-FileHash)
 ```
 
+<!-- Adicionar a captura em imagens/ubuntu-base_export_ova.png e tirar o comentário:
 ![Exportação do OVA](imagens/ubuntu-base_export_ova.png)
+-->
 
-### VMs no VirtualBox (um PC)
+### Registro das 8 VMs
 
+Console de cada VM depois de configurada. O `hostnamectl` mostra o nome completo, o `Machine ID` (diferente em cada VM, porque o script gera um novo) e o sistema; abaixo dele, o IP fixo de `enp0s3`.
+
+| Computador | VM 1 | VM 2 |
+|:--|:--|:--|
+| PC1 | ![g7-pc1-vm1](imagens/g7-pc1-vm1.png) | ![g7-pc1-vm2](imagens/g7-pc1-vm2.png) |
+| PC2 | ![g7-pc2-vm1](imagens/g7-pc2-vm1.png) | ![g7-pc2-vm2](imagens/g7-pc2-vm2.png) |
+| PC3 | ![g7-pc3-vm1](imagens/g7-pc3-vm1.png) | ![g7-pc3-vm2](imagens/g7-pc3-vm2.png) |
+| PC4 | ![g7-pc4-vm1](imagens/g7-pc4-vm1.png) | ![g7-pc4-vm2](imagens/g7-pc4-vm2.png) |
+
+<!-- Adicionar a captura da janela do VirtualBox com as VMs do PC e tirar o comentário:
 ![VMs do PC1 no VirtualBox](imagens/pc1_virtualbox_vms.png)
+-->
 
-(repetir a captura para PC2, PC3 e PC4; a captura de cada VM individual fica em `imagens/g7-pcY-vmZ_virtualbox.png`)
+## 8. Próxima etapa
+
+Com as oito VMs criadas e com identidade própria, criamos e verificamos as contas dos integrantes: [03-usuarios.md](03-usuarios.md).
+
+---
+
+[⬅️ Voltar ao planejamento](01-planejamento.md) • [Avançar para os usuários ➡️](03-usuarios.md)

@@ -59,7 +59,8 @@ fnrc-2026.2-bsi-grupo7/
 │   ├── validacao-pf.sh
 │   └── validacao-g7-pcY-vmZ.txt   (saída de cada VM)
 └── imagens/
-    ├── topologia-grupo7.svg
+    ├── topologia-fisica-grupo7.svg
+    ├── topologia-logica-grupo7.svg
     └── ... (capturas de evidência)
 ```
 
